@@ -91,7 +91,7 @@ def main():
     info = sim.run(mode, best['seed'], out=out)
     part = st['n'] + 1
     title = f"{info['title']} #shorts"
-    desc = (f"{DESC[mode]}\n\nComment your guess before the end! 👇\n\n"
+    desc = (f"{DESC[mode]}\n\nComment your guess before the end! 👇 And tell us what we should simulate next!\n\n"
             "100% computed physics – every run is different.\n#physics #simulation #satisfying #bouncingballs")
     json.dump({'title': title, 'description': desc, 'info': info}, open(out + '.json', 'w'), indent=1)
     if env('DRY_RUN') == '1':

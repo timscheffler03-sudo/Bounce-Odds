@@ -898,6 +898,13 @@ def run(mode_name, seed, out=None, dry=False):
                 col = (mode.win_colors()[0] if isinstance(mode, VersusMode) else GREEN) if good else (0.98, 0.38, 0.38)
                 ctx.save(); ctx.translate(W / 2, 470); ctx.scale(0.5 + 0.5 * k, 0.5 + 0.5 * k)
                 text(ctx, msg, 0, 0, 110, col); ctx.restore()
+                # Frage am Ende -> Kommentare
+                k2 = min(1.0, max(0.0, (frame - end_frame - 14) / 10))
+                if k2 > 0:
+                    ctx.save(); ctx.translate(W / 2, 600); ctx.scale(0.6 + 0.4 * k2, 0.6 + 0.4 * k2)
+                    ctx.new_path(); ctx.set_source_rgba(1.0, 0.83, 0.23, k2); ctx.rectangle(-470, -62, 940, 104); ctx.fill()
+                    text(ctx, "What should we simulate next? Comment!", 0, 6, 48, (0.06, 0.06, 0.1), maxw=880)
+                    ctx.restore()
             if confetti:
                 confetti.step(1 / FPS); confetti.draw(ctx)
             ff.stdin.write(surf.get_data())
