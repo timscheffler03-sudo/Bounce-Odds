@@ -1,7 +1,7 @@
 {
- "i": 62,
- "n": 62,
- "win_next": true,
+ "i": 63,
+ "n": 63,
+ "win_next": false,
  "posted": {
   "2026-12-08": [
    13,
@@ -40,15 +40,16 @@
    19
   ],
   "2026-12-17": [
-   13
+   13,
+   19
   ]
  },
  "recent": [
-  "versus",
   "ring",
   "rings",
   "plinko",
   "versus",
-  "hexagon"
+  "hexagon",
+  "rings"
  ]
 }
