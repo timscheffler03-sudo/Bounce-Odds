@@ -783,6 +783,34 @@ def burst(dur=0.12, vol=0.35, seed=0):
     return n * np.exp(-t * 30) * vol
 
 
+# Gemeinfreie Melodien (MIDI-Noten): jeder Abprall spielt die nächste Note
+MELODIES = {
+    'Jingle Bells': [76,76,76, 76,76,76, 76,79,72,74,76, 77,77,77,77, 77,76,76,76,76, 76,74,74,76,74,79,
+                     76,76,76, 76,76,76, 76,79,72,74,76, 77,77,77,77, 77,76,76,76,76, 79,79,77,74,72],
+    'We Wish You a Merry Christmas': [74,79,79,81,79,78,76,76, 76,81,81,83,81,79,78,74, 74,83,83,84,83,81,79,76, 74,74,76,81,78,79],
+    'Ode to Joy': [76,76,77,79,79,77,76,74,72,72,74,76,76,74,74, 76,76,77,79,79,77,76,74,72,72,74,76,74,72,72],
+    'Für Elise': [76,75,76,75,76,71,74,72,69, 60,64,69,71, 64,68,71,72, 64,76,75,76,75,76,71,74,72,69, 60,64,69,71, 64,72,71,69],
+    'Twinkle Twinkle Little Star': [72,72,79,79,81,81,79, 77,77,76,76,74,74,72, 79,79,77,77,76,76,74, 79,79,77,77,76,76,74],
+    'In the Hall of the Mountain King': [71,73,74,76,78,74,78, 77,73,77, 76,72,76, 71,73,74,76,78,74,78,83,81,78,74,78,81],
+}
+XMAS = ['Jingle Bells', 'We Wish You a Merry Christmas']
+
+
+def pick_melody(arng, month):
+    if arng.random() > 0.6:
+        return None
+    if month == 12 and arng.random() < 0.7:
+        return arng.choice(XMAS)
+    return arng.choice([m for m in MELODIES if m not in XMAS] + (XMAS if month == 12 else []))
+
+
+def note(midi, vol=0.3):
+    f = 440.0 * 2 ** ((midi - 69) / 12)
+    t = np.arange(int(SR * 0.5)) / SR
+    w = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) * np.exp(-t * 9) + 0.12 * np.sin(2 * np.pi * f * 3.98 * t) * np.exp(-t * 20)
+    return w * np.exp(-t * 6.5) * np.minimum(t / 0.004, 1) * vol
+
+
 def mix(audio, s, t0):
     i0 = int(t0 * SR)
     if i0 >= len(audio): return
@@ -816,7 +844,7 @@ class Confetti:
 
 
 # ------------------------------------------------------------------ Ablauf
-def run(mode_name, seed, out=None, dry=False):
+def run(mode_name, seed, out=None, dry=False, melody='auto'):
     rng = random.Random(seed * 1000 + sum(map(ord, mode_name)))
     mode = MODES[mode_name](rng)
     w = World()
@@ -828,6 +856,10 @@ def run(mode_name, seed, out=None, dry=False):
     bg = rng.choice(BGS)
     arng = random.Random(seed + 7)   # eigener Zufall für Ton/Konfetti, damit die Physik exakt wie im Probelauf bleibt
     audio = np.zeros(int((mode.maxdur + 5) * SR)) if not dry else None
+    if melody == 'auto':
+        import datetime
+        melody = pick_melody(random.Random(seed + 99), datetime.date.today().month)
+    notes, ni, last_note = (MELODIES.get(melody) if melody else None), 0, -1.0
     ff = surf = ctx = None
     if not dry:
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -872,7 +904,10 @@ def run(mode_name, seed, out=None, dry=False):
             if end_frame is None:   # nach dem Ende: Spielgeräusche aus
                 pops = [e for e in mode.events if e[0] == 'pop']
                 cnt = getattr(mode, 'count', w.n)
-                if pops and (len(pops) <= 2 or arng.random() < 0.55):
+                if notes and pops and t - last_note >= 0.13:
+                    mix(audio, note(notes[ni % len(notes)], 0.3 / (1 + cnt / 900)), t)
+                    ni += 1; last_note = t
+                elif not notes and pops and (len(pops) <= 2 or arng.random() < 0.55):
                     for k, (_, xv) in enumerate(pops[:2]):
                         f = 380 + 220 * min(1.0, math.log(max(cnt, 1) + 1) / 7) + 60 * ((xv - CX) / 540)
                         mix(audio, tone(f, 0.06, 70, 0.22 / (1 + cnt / 250), 0.1), t + k * 0.012)
@@ -889,6 +924,8 @@ def run(mode_name, seed, out=None, dry=False):
             mode.draw(ctx, t)
             draw_balls(ctx, w, mode)
             mode.hud(ctx)
+            if notes:
+                text(ctx, "\u266a every bounce plays " + melody, W / 2, 1860, 34, (0.75, 0.75, 0.85), bold=False, maxw=1000)
             if t < 3.2 and end_frame is None:
                 head, parts = mode.prompt()
                 prompt_overlay(ctx, head, parts, min(1.0, (3.2 - t) / 0.4))
@@ -914,7 +951,7 @@ def run(mode_name, seed, out=None, dry=False):
     secs = round(frame / FPS, 1)
     score = mode.drama(secs) if mode.outcome != 'timeout' else -1
     extra = {k: round(float(getattr(mode, k)), 2) for k in ('peak', 'best', 'changes', 'layer') if hasattr(mode, k)}
-    info = {**extra, 'mode': mode_name, 'seed': seed, 'title': mode.title, 'outcome': mode.outcome, 'seconds': secs, 'drama': round(float(score), 3)}
+    info = {**extra, 'mode': mode_name, 'seed': seed, 'title': mode.title, 'melody': melody, 'outcome': mode.outcome, 'seconds': secs, 'drama': round(float(score), 3)}
     if not dry:
         ff.stdin.close(); ff.wait()
         a = audio[:int(frame / FPS * SR)]

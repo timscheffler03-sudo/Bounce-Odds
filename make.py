@@ -69,6 +69,26 @@ def pick(mode, budget_s=300, tries=40):
     return cands
 
 
+HOOKS = ['{q}', '{q} 😳', 'Wait for it… {q}', '{q} (watch till the end)', '{q} 🤯', 'Nobody expected this… {q}',
+         '{q} – guess before it ends!', 'This got close… {q}', '{q} Most people guess wrong']
+SONG_HOOKS = ['Every bounce plays {song} 🎵 {q}', '{song}, but every bounce is a note 🎵', '{q} (every bounce = {song} 🎶)']
+
+
+def make_title(info, recent, rng):
+    """Abwechslungsreiche YouTube-Titel – nie ein Titel, der zuletzt schon benutzt wurde."""
+    q = info['title']
+    song = info.get('melody')
+    pool = ([h.format(q=q, song=song) for h in SONG_HOOKS] if song else []) + [h.format(q=q, song=song) for h in HOOKS]
+    rng.shuffle(pool)
+    if song and rng.random() < 0.75:            # Melodie-Titel bevorzugen
+        pool.sort(key=lambda t: song not in t)
+    for t in pool:
+        t = (t[:91] + ' #shorts')
+        if t not in recent:
+            return t
+    return f"{q} #{info['seed'] % 1000} #shorts"
+
+
 def main():
     st = load()
     now = datetime.now(ZoneInfo('Europe/Berlin'))
@@ -90,8 +110,9 @@ def main():
     out = f"bounce-{mode}-{best['seed']}.mp4"
     info = sim.run(mode, best['seed'], out=out)
     part = st['n'] + 1
-    title = f"{info['title']} #shorts"
-    desc = (f"{DESC[mode]}\n\nComment your guess before the end! 👇 And tell us what we should simulate next!\n\n"
+    title = make_title(info, st.get('titles', []), random.Random(best['seed']))
+    song = f"\n\n🎵 Every bounce plays the next note of {info['melody']}." if info.get('melody') else ''
+    desc = (f"{DESC[mode]}{song}\n\nComment your guess before the end! 👇 And tell us what we should simulate next!\n\n"
             "100% computed physics – every run is different.\n#physics #simulation #satisfying #bouncingballs")
     json.dump({'title': title, 'description': desc, 'info': info}, open(out + '.json', 'w'), indent=1)
     if env('DRY_RUN') == '1':
@@ -103,6 +124,7 @@ def main():
     st['i'] += 1
     st['recent'] = (recent + [mode])[-6:]
     st['n'] = part
+    st['titles'] = (st.get('titles', []) + [title])[-20:]
     st['win_next'] = not want_win
     if slot is not None:
         st['posted'].setdefault(day, []).append(slot)
