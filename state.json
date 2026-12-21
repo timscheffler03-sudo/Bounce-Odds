@@ -1,12 +1,8 @@
 {
- "i": 69,
- "n": 69,
- "win_next": false,
+ "i": 70,
+ "n": 70,
+ "win_next": true,
  "posted": {
-  "2026-12-11": [
-   13,
-   19
-  ],
   "2026-12-12": [
    13,
    19
@@ -42,14 +38,20 @@
   "2026-12-20": [
    13,
    19
+  ],
+  "2026-12-21": [
+   13
   ]
  },
  "recent": [
-  "plinko",
   "ring",
   "versus",
   "hexagon",
   "rings",
-  "cup"
+  "cup",
+  "versus"
+ ],
+ "titles": [
+  "Which color survives the saws? \ud83d\ude33 #shorts"
  ]
 }
