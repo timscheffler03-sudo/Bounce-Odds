@@ -1,12 +1,8 @@
 {
- "i": 71,
- "n": 71,
- "win_next": false,
+ "i": 72,
+ "n": 72,
+ "win_next": true,
  "posted": {
-  "2026-12-12": [
-   13,
-   19
-  ],
   "2026-12-13": [
    13,
    19
@@ -42,18 +38,22 @@
   "2026-12-21": [
    13,
    19
+  ],
+  "2026-12-22": [
+   13
   ]
  },
  "recent": [
-  "versus",
   "hexagon",
   "rings",
   "cup",
   "versus",
-  "plinko"
+  "plinko",
+  "ring"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
-  "Will it reach 300? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts"
+  "Will it reach 300? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
+  "Every bounce plays Jingle Bells \ud83c\udfb5 Can it hit 1,000 before time runs out? #shorts"
  ]
 }
