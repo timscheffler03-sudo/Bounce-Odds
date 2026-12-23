@@ -1,7 +1,7 @@
 {
- "i": 74,
- "n": 74,
- "win_next": true,
+ "i": 75,
+ "n": 75,
+ "win_next": false,
  "posted": {
   "2026-12-14": [
    13,
@@ -40,22 +40,24 @@
    19
   ],
   "2026-12-23": [
-   13
+   13,
+   19
   ]
  },
  "recent": [
-  "cup",
   "versus",
   "plinko",
   "ring",
   "hexagon",
-  "cup"
+  "cup",
+  "plinko"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
   "Will it reach 300? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
   "Every bounce plays Jingle Bells \ud83c\udfb5 Can it hit 1,000 before time runs out? #shorts",
   "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 1,200 balls before the timer ends? #shorts",
-  "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 Full cup or fail? #shorts"
+  "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 Full cup or fail? #shorts",
+  "We Wish You a Merry Christmas, but every bounce is a note \ud83c\udfb5 #shorts"
  ]
 }
