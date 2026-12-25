@@ -1,12 +1,8 @@
 {
- "i": 77,
- "n": 77,
- "win_next": false,
+ "i": 78,
+ "n": 78,
+ "win_next": true,
  "posted": {
-  "2026-12-15": [
-   13,
-   19
-  ],
   "2026-12-16": [
    13,
    19
@@ -42,15 +38,18 @@
   "2026-12-24": [
    13,
    19
+  ],
+  "2026-12-25": [
+   13
   ]
  },
  "recent": [
-  "ring",
   "hexagon",
   "cup",
   "plinko",
   "versus",
-  "rings"
+  "rings",
+  "hexagon"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
@@ -60,6 +59,7 @@
   "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 Full cup or fail? #shorts",
   "We Wish You a Merry Christmas, but every bounce is a note \ud83c\udfb5 #shorts",
   "Nobody expected this\u2026 ORANGE vs CYAN #shorts",
-  "This got close\u2026 Can ONE ball escape 4 spinning rings? #shorts"
+  "This got close\u2026 Can ONE ball escape 4 spinning rings? #shorts",
+  "In the Hall of the Mountain King, but every bounce is a note \ud83c\udfb5 #shorts"
  ]
 }
