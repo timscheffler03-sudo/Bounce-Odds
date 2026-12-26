@@ -1,7 +1,7 @@
 {
- "i": 80,
- "n": 80,
- "win_next": true,
+ "i": 81,
+ "n": 81,
+ "win_next": false,
  "posted": {
   "2026-12-17": [
    13,
@@ -40,16 +40,17 @@
    19
   ],
   "2026-12-26": [
-   13
+   13,
+   19
   ]
  },
  "recent": [
-  "plinko",
   "versus",
   "rings",
   "hexagon",
   "ring",
-  "cup"
+  "cup",
+  "rings"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
@@ -62,6 +63,7 @@
   "This got close\u2026 Can ONE ball escape 4 spinning rings? #shorts",
   "In the Hall of the Mountain King, but every bounce is a note \ud83c\udfb5 #shorts",
   "1,500 balls in 45 seconds? \ud83d\ude33 #shorts",
-  "Can it fill the leaky cup? (watch till the end) #shorts"
+  "Can it fill the leaky cup? (watch till the end) #shorts",
+  "Can a ball escape in 35s? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts"
  ]
 }
