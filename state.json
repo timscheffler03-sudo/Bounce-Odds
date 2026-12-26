@@ -1,12 +1,8 @@
 {
- "i": 79,
- "n": 79,
- "win_next": false,
+ "i": 80,
+ "n": 80,
+ "win_next": true,
  "posted": {
-  "2026-12-16": [
-   13,
-   19
-  ],
   "2026-12-17": [
    13,
    19
@@ -42,15 +38,18 @@
   "2026-12-25": [
    13,
    19
+  ],
+  "2026-12-26": [
+   13
   ]
  },
  "recent": [
-  "cup",
   "plinko",
   "versus",
   "rings",
   "hexagon",
-  "ring"
+  "ring",
+  "cup"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
@@ -62,6 +61,7 @@
   "Nobody expected this\u2026 ORANGE vs CYAN #shorts",
   "This got close\u2026 Can ONE ball escape 4 spinning rings? #shorts",
   "In the Hall of the Mountain King, but every bounce is a note \ud83c\udfb5 #shorts",
-  "1,500 balls in 45 seconds? \ud83d\ude33 #shorts"
+  "1,500 balls in 45 seconds? \ud83d\ude33 #shorts",
+  "Can it fill the leaky cup? (watch till the end) #shorts"
  ]
 }
