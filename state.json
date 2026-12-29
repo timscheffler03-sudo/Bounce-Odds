@@ -1,12 +1,8 @@
 {
- "i": 85,
- "n": 85,
- "win_next": false,
+ "i": 86,
+ "n": 86,
+ "win_next": true,
  "posted": {
-  "2026-12-19": [
-   13,
-   19
-  ],
   "2026-12-20": [
    13,
    19
@@ -42,15 +38,18 @@
   "2026-12-28": [
    13,
    19
+  ],
+  "2026-12-29": [
+   13
   ]
  },
  "recent": [
-  "cup",
   "rings",
   "hexagon",
   "versus",
   "ring",
-  "cup"
+  "cup",
+  "rings"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
@@ -68,6 +67,7 @@
   "Every bounce plays Jingle Bells \ud83c\udfb5 Can the hexagon hold 1,200 balls? #shorts",
   "PINK or YELLOW? Pick now! (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
   "Every bounce = new ball. 1,500 in 45s? \ud83e\udd2f #shorts",
-  "Full cup or fail? (watch till the end) #shorts"
+  "Full cup or fail? (watch till the end) #shorts",
+  "Will it break out of all 4 rings? (every bounce = Jingle Bells \ud83c\udfb6) #shorts"
  ]
 }
