@@ -1,12 +1,8 @@
 {
- "i": 87,
- "n": 87,
- "win_next": false,
+ "i": 88,
+ "n": 88,
+ "win_next": true,
  "posted": {
-  "2026-12-20": [
-   13,
-   19
-  ],
   "2026-12-21": [
    13,
    19
@@ -42,15 +38,18 @@
   "2026-12-29": [
    13,
    19
+  ],
+  "2026-12-30": [
+   13
   ]
  },
  "recent": [
-  "hexagon",
   "versus",
   "ring",
   "cup",
   "rings",
-  "hexagon"
+  "hexagon",
+  "plinko"
  ],
  "titles": [
   "Which color survives the saws? \ud83d\ude33 #shorts",
@@ -70,6 +69,7 @@
   "Every bounce = new ball. 1,500 in 45s? \ud83e\udd2f #shorts",
   "Full cup or fail? (watch till the end) #shorts",
   "Will it break out of all 4 rings? (every bounce = Jingle Bells \ud83c\udfb6) #shorts",
-  "1,200 balls in 45 seconds? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts"
+  "1,200 balls in 45 seconds? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
+  "200 balls or nothing? Most people guess wrong #shorts"
  ]
 }
