@@ -1,7 +1,7 @@
 {
- "i": 90,
- "n": 90,
- "win_next": true,
+ "i": 91,
+ "n": 91,
+ "win_next": false,
  "posted": {
   "2026-12-22": [
    13,
@@ -40,19 +40,19 @@
    19
   ],
   "2026-12-31": [
-   13
+   13,
+   19
   ]
  },
  "recent": [
-  "cup",
   "rings",
   "hexagon",
   "plinko",
   "ring",
-  "rings"
+  "rings",
+  "versus"
  ],
  "titles": [
-  "Will it reach 300? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
   "Every bounce plays Jingle Bells \ud83c\udfb5 Can it hit 1,000 before time runs out? #shorts",
   "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 1,200 balls before the timer ends? #shorts",
   "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 Full cup or fail? #shorts",
@@ -71,6 +71,7 @@
   "1,200 balls in 45 seconds? (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
   "200 balls or nothing? Most people guess wrong #shorts",
   "Can it hit 1,000 before time runs out? \ud83e\udd2f #shorts",
-  "Can ONE ball escape 4 spinning rings? (watch till the end) #shorts"
+  "Can ONE ball escape 4 spinning rings? (watch till the end) #shorts",
+  "PURPLE vs GREEN (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts"
  ]
 }
