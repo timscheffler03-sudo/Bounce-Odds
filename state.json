@@ -1,12 +1,8 @@
 {
- "i": 93,
- "n": 93,
- "win_next": false,
+ "i": 94,
+ "n": 94,
+ "win_next": true,
  "posted": {
-  "2026-12-23": [
-   13,
-   19
-  ],
   "2026-12-24": [
    13,
    19
@@ -42,18 +38,20 @@
   "2027-01-01": [
    13,
    19
+  ],
+  "2027-01-02": [
+   13
   ]
  },
  "recent": [
-  "plinko",
   "ring",
   "rings",
   "versus",
   "plinko",
-  "ring"
+  "ring",
+  "cup"
  ],
  "titles": [
-  "Every bounce plays We Wish You a Merry Christmas \ud83c\udfb5 Full cup or fail? #shorts",
   "We Wish You a Merry Christmas, but every bounce is a note \ud83c\udfb5 #shorts",
   "Nobody expected this\u2026 ORANGE vs CYAN #shorts",
   "This got close\u2026 Can ONE ball escape 4 spinning rings? #shorts",
@@ -72,6 +70,7 @@
   "Can ONE ball escape 4 spinning rings? (watch till the end) #shorts",
   "PURPLE vs GREEN (every bounce = We Wish You a Merry Christmas \ud83c\udfb6) #shorts",
   "Nobody expected this\u2026 300 balls or nothing? #shorts",
-  "Every bounce plays In the Hall of the Mountain King \ud83c\udfb5 1,500 balls in 40 seconds? #shorts"
+  "Every bounce plays In the Hall of the Mountain King \ud83c\udfb5 1,500 balls in 40 seconds? #shorts",
+  "Every bounce plays In the Hall of the Mountain King \ud83c\udfb5 Can it fill the leaky cup? #shorts"
  ]
 }
